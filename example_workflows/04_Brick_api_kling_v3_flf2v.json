@@ -1,0 +1,330 @@
+{
+  "id": "7807fa92-69cb-44a0-8a0d-87aaf30a58f8",
+  "revision": 0,
+  "last_node_id": 28,
+  "last_link_id": 24,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        1810,
+        9950
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.3",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "goldenfish_in_bag.png",
+        "image"
+      ]
+    },
+    {
+      "id": 13,
+      "type": "LoadImage",
+      "pos": [
+        1810,
+        10370
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.3",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "man_in_daydream.png",
+        "image"
+      ]
+    },
+    {
+      "id": 28,
+      "type": "SaveArchVizSequence",
+      "pos": [
+        2776.369225657407,
+        10008.654788418704
+      ],
+      "size": [
+        340,
+        234
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "project_root",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "sequence_version_folder",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "version",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveArchVizSequence"
+      },
+      "widgets_values": [
+        "0000_base",
+        0,
+        "",
+        ""
+      ],
+      "color": "#364152",
+      "bgcolor": "#1c222b",
+      "boxcolor": "#0f141a"
+    },
+    {
+      "id": 27,
+      "type": "GetVideoComponents",
+      "pos": [
+        2568.37639995708,
+        10013.908214391471
+      ],
+      "size": [
+        193.530859375,
+        66
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            23
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.19.1",
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 12,
+      "type": "KlingFirstLastFrameNode",
+      "pos": [
+        2134.798828125,
+        9950
+      ],
+      "size": [
+        400,
+        252
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "name": "end_frame",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            13,
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.3",
+        "Node name for S&R": "KlingFirstLastFrameNode"
+      },
+      "widgets_values": [
+        "A single continuous shot, about 5 seconds long. Start from a close-up of a transparent plastic bag full of bright orange goldfish, floating against a dark, softly lit background. In slow motion, the plastic bag gently dissolves and breaks apart, the water slowly drifting into the air instead of falling. The goldfish gracefully swim out of the disintegrating bag and begin to float weightlessly through the air, their scales catching warm, soft light. The camera smoothly glides forward with the fish as they drift toward a young man standing in the darkness. Without cutting, the shot continues as the goldfish gather around his head and shoulders, slowly orbiting his head like a glowing halo, ending on a portrait-like framing similar to the second reference image. Sound design: soft ambient music, subtle underwater-style whooshes, light water and bubble textures, no voices or dialogue",
+        5,
+        false,
+        "kling-v3",
+        "1080p",
+        0,
+        "randomize"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "SaveVideo",
+      "pos": [
+        3144.8641584887714,
+        9953.492204899778
+      ],
+      "size": [
+        580,
+        535.1014492753623
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 13
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.3",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/Kling_v3_flf2v",
+        "auto",
+        "auto"
+      ]
+    }
+  ],
+  "links": [
+    [
+      11,
+      1,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      13,
+      0,
+      12,
+      1,
+      "IMAGE"
+    ],
+    [
+      13,
+      12,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      23,
+      27,
+      0,
+      28,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      12,
+      0,
+      27,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7809601113172541,
+      "offset": [
+        -1476.3639277967236,
+        -9701.573570898292
+      ]
+    },
+    "workflowRendererVersion": "LG",
+    "frontendVersion": "1.42.11",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
